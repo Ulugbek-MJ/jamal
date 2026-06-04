@@ -1,0 +1,287 @@
+/* ============================================
+   SEEDRA – Mukammal ko'rinish va Grid tizimi
+   ============================================ */
+
+:root {
+  --green:        #3A8D3E;
+  --green-light:  #5BB543;
+  --green-bg:     #EAF3E5;
+  --green-pale:   #F4F8F3;
+  --white:        #FFFFFF;
+  --cream:        #FAFAF7;
+  --text-dark:    #1A1A1A;
+  --text-mid:     #555555;
+  --text-light:   #888888;
+  --border:       #E8E8E8;
+  --radius-sm:    8px;
+  --radius-md:    14px;
+  --radius-lg:    24px;
+  --font:         'Manrope', sans-serif;
+  --max-width:    1200px;
+}
+
+/* Base resets */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font);
+  color: var(--text-dark);
+  background: var(--white);
+  line-height: 1.5;
+}
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+/* Grid va layout */
+.section-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.section-title { font-size: 36px; font-weight: 800; }
+.section-link { color: var(--green); font-weight: 600; border: 1px solid var(--border); padding: 8px 16px; border-radius: var(--radius-sm); }
+
+/* Tugmalar */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 32px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 700;
+  transition: all .2s;
+}
+.btn--green { background: var(--green); color: #fff; }
+.btn--green:hover { background: #2f7433; }
+.btn--outline { border: 1px solid var(--border); color: var(--text-dark); }
+.btn--outline:hover { background: #f5f5f5; }
+.btn--white { background: #fff; color: var(--green); font-size: 12px; padding: 8px 20px; }
+
+/* Navbar */
+.navbar {
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 10;
+}
+.navbar__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.navbar__logo { font-size: 24px; font-weight: 900; color: var(--green); }
+.navbar__nav { display: flex; gap: 24px; font-weight: 500; color: var(--text-mid); }
+.navbar__nav a:hover { color: var(--green); }
+.navbar__actions { display: flex; align-items: center; gap: 15px; }
+.navbar__search { display: flex; align-items: center; background: #f4f4f4; padding: 6px 12px; border-radius: 20px; gap: 5px; }
+.navbar__search input { border: none; background: transparent; outline: none; width: 120px; }
+
+/* Hero section */
+.hero {
+  background: var(--green-pale);
+  border-radius: var(--radius-lg);
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  padding: 60px;
+  gap: 30px;
+}
+.hero__title { font-size: 44px; font-weight: 800; line-height: 1.2; margin-bottom: 15px; }
+.hero__desc { color: var(--text-mid); margin-bottom: 25px; font-size: 15px; }
+.hero__price { display: flex; align-items: center; gap: 12px; margin-bottom: 25px; }
+.hero__price-current { font-size: 32px; font-weight: 800; }
+.hero__price-old { text-decoration: line-through; color: var(--text-light); font-size: 18px; }
+.hero__btns { display: flex; gap: 15px; }
+.hero__img-wrap { display: flex; justify-content: center; }
+.hero__main-img { max-height: 320px; object-fit: contain; }
+
+/* Tagline banner */
+.tagline-banner { background: #FFFEEA; border-y: 1px solid var(--border); padding: 24px 0; }
+.tagline-banner__inner { max-width: var(--max-width); margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+.tagline-banner__text strong { font-size: 18px; margin-right: 8px; }
+
+/* Filter Tabs */
+.filter-tabs { display: flex; gap: 10px; margin-bottom: 30px; overflow-x: auto; padding-bottom: 10px; }
+.filter-tab { padding: 10px 18px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-weight: 600; font-size: 14px; white-space: nowrap; color: var(--text-mid); }
+.filter-tab--active { background: var(--green-bg); color: var(--green); border-color: var(--green); }
+
+/* Product Grid */
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+.product-card { border: 1px solid var(--border); border-radius: var(--radius-md); padding: 20px; position: relative; background: #fff; display: flex; flex-direction: column; justify-content: space-between; }
+.product-card__img-wrap { height: 200px; display: flex; align-items: center; justify-content: center; position: relative; background: #fafafa; border-radius: var(--radius-sm); margin-bottom: 15px; }
+.product-card__img img { max-height: 160px; object-fit: contain; }
+.product-card__wish { position: absolute; top: 12px; right: 12px; z-index: 2; color: #ccc; }
+.product-card__wish--active { color: orange; }
+.product-card__name { font-weight: 600; font-size: 16px; margin: 10px 0 15px 0; min-height: 48px; }
+.stars { font-size: 13px; }
+.stars__count { color: var(--text-light); }
+.product-card__footer { display: flex; justify-content: space-between; align-items: center; }
+.product-card__price { font-size: 22px; font-weight: 800; }
+.product-card__cart { background: var(--green-bg); padding: 8px 12px; border-radius: var(--radius-sm); font-size: 18px; }
+
+/* Blog Section */
+.blog-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+.blog-card { border-radius: var(--radius-md); padding: 30px; position: relative; background: #F4F8F3; display: flex; justify-content: space-between; overflow: hidden; min-height: 24px; }
+.blog-card--green { background: #EFF6EC; grid-column: 1 / 2; grid-row: 1 / 2; }
+.blog-card--vertical { grid-column: 2 / 3; grid-row: 1 / 3; flex-direction: column; background: #EFF6EC; }
+.blog-card--mini { background: #F9F9F6; border: 1px solid var(--border); }
+.blog-card__content { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; z-index: 2; }
+.blog-card__date { font-size: 12px; color: var(--text-light); margin-bottom: 10px; }
+.blog-card__title { font-size: 22px; font-weight: 700; margin-bottom: 12px; }
+.blog-card__text { color: var(--text-mid); font-size: 14px; margin-bottom: 20px; }
+.blog-card__img-spinach { width: 140px; object-fit: contain; align-self: flex-end; }
+.blog-card__img-girl { width: 100%; height: 200px; object-fit: cover; border-radius: var(--radius-sm); margin-top: 15px; }
+.blog-card__img-mini { width: 80px; height: 80px; object-fit: cover; border-radius: var(--radius-sm); align-self: center; }
+
+/* Testimonials */
+.testimonial-card { border: 1px solid var(--border); border-radius: var(--radius-md); padding: 30px; max-width: 600px; margin: 0 auto; background: #fff; }
+.testimonial-user { display: flex; gap: 15px; align-items: center; margin-bottom: 15px; }
+.testimonial-avatar { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; }
+.testimonials__dots { display: flex; justify-content: center; gap: 8px; margin-top: 20px; }
+.dot { width: 8px; height: 8px; background: #ddd; border-radius: 50%; }
+.dot--active { background: var(--green); width: 24px; border-radius: 4px; }
+
+/* About Info Section */
+.about-info { display: grid; grid-template-columns: 1.2fr 1fr; gap: 50px; align-items: center; margin-top: 40px; }
+.about-info h2 { font-size: 36px; font-weight: 800; margin-bottom: 20px; }
+.about-info p { color: var(--text-mid); font-size: 15px; line-height: 1.7; }
+.about-info__img-box img { width: 100%; border-radius: 50%; aspect-ratio: 1; object-fit: cover; border: 15px solid var(--green-pale); }
+
+/* Footer */
+.footer { background: #fff; border-top: 1px solid var(--border); padding: 40px 0; margin-top: 60px; }
+.footer__inner { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 30px; }
+.footer__nav { display: flex; gap: 30px; font-weight: 600; color: var(--text-mid); }
+.footer__logo { font-size: 24px; font-weight: 900; color: var(--green); }
+.footer__links { display: flex; gap: 20px; color: var(--text-mid); font-size: 14px; }
+.footer__bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; color: var(--text-light); font-size: 13px; }
+.footer__socials { display: flex; gap: 15px; font-size: 18px; }
+
+/* ===== MOBIL VERSIYA (375px va undan kichik ekranlar uchun) ===== */
+@media (max-width: 375px) {
+  /* ===== MOBIL FOOTER VERSIYASI (375px) ===== */
+  .footer {
+    width: 375px;
+    height: 321px;
+    background: #FFFFFF;
+    box-shadow: 0px -7px 80px 0px rgba(189, 189, 189, 0.25); /* #BDBDBD40 soyasi */
+    padding: 30px 16px 20px 16px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* Logotipni tepada markazlashtirish */
+  .footer__logo {
+    display: block;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  /* Navigatsiya havolalarini Figma maketidek 2 ta ustun qilish */
+  .footer__nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Ikki ustunli joylashuv */
+    row-gap: 20px;
+    column-gap: 15px;
+    margin-bottom: 30px;
+  }
+
+  .footer__nav-link {
+    font-size: 14px;
+    color: #70737C;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  /* Ijtimoiy tarmoqlar va mualliflik huquqi (All rights reserved) qismi */
+  .footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #EAEAEA; /* Ajratuvchi chiziq */
+    padding-top: 16px;
+  }
+
+  .footer__socials {
+    display: flex;
+    gap: 16px;
+  }
+
+  .footer__copy {
+    font-size: 12px;
+    color: #70737C;
+  }
+    
+  /* Siz aytgan navigatsiya menyularini butunlay yashirish */
+  .navbar__nav {
+    display: none !important;
+  }
+
+  /* Mobil versiyada navbar elementlarini tekislash */
+  .navbar__inner {
+    height: 60px;
+    padding: 0 16px;
+    gap: 10px;
+  }
+
+  .navbar__logo {
+    font-size: 20px;
+  }
+
+  /* Qidiruv darchasini mobil ekranga moslab biroz kichraytirish */
+  .navbar__search input {
+    width: 60px;
+  }
+
+  /* Hero (Asosiy qism) vizual ko'rinishini mobilga moslash */
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 30px 16px;
+    text-align: center;
+  }
+
+  .hero__title {
+    font-size: 28px;
+  }
+
+  .hero__desc {
+    font-size: 13px;
+  }
+
+  .hero__btns {
+    flex-direction: column; /* Tugmalarni ustma-ust tushirish */
+    gap: 10px;
+  }
+
+  .hero__btns .btn {
+    width: 100%;
+  }
+
+  /* Mahsulotlar ro'yxatini mobil ekranda 1ta ustunga o'tkazish */
+  .product-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  /* Blog qismini mobilga moslash */
+  .blog-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .blog-card--vertical {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
